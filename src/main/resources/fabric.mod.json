@@ -23,9 +23,6 @@
             "com.stalemated.unrestrictedench.UnrestrictedEnchantingClient"
         ]
     },
-    "mixins": [
-        "${id}.mixins.json"
-    ],
     "depends": {
         "fabricloader": ">=${fabric_loader}",
         "minecraft": "${minecraft}",

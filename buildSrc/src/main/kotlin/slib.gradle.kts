@@ -5,6 +5,7 @@ val loader = sc.current.project.substringAfter('-')
 val minecraft = sc.current.version
 val slibVersion = sc.properties.get<String>("deps.slib")
 val yacl = "dev.isxander:yet-another-config-lib:${sc.properties.get<String>("deps.yacl")}-$loader"
+val jankson = "blue.endless:jankson:${sc.properties.get<String>("deps.jankson")}"
 val slibLocal = flag("slibLocal")
 val withYacl = !flag("noYacl")
 
@@ -20,14 +21,14 @@ val devMods: Map<String, () -> String> = mapOf(
     "fabric" to { "com.terraformersmc:modmenu:${sc.properties.get<String>("deps.modmenu")}" },
 )
 
+val mixinExtrasAnnotations: Map<String, () -> String> = mapOf(
+    "forge" to { "io.github.llamalad7:mixinextras-common:${sc.properties.get<String>("deps.mixinextras")}" },
+)
+
 val loaderConfiguration = requireNotNull(loaderConfigurations[loader]) {
     "loader must be one of ${loaderConfigurations.keys.toList()}, got '$loader'"
 }
 val slib = if (slibLocal) "com.stalemated.lib:s-lib-$loader:$slibVersion+$minecraft" else "maven.modrinth:s-lib:$slibVersion+$minecraft-$loader"
-
-val slibTestLibraries: Map<String, () -> String> = mapOf(
-    "forge" to { "blue.endless:jankson:${sc.properties.get<String>("deps.jankson")}" },
-)
 
 repositories {
     exclusiveContent {
@@ -65,5 +66,9 @@ dependencies {
         devMods[loader]?.let { add(loaderConfiguration.runtimeOnly, it()) { isTransitive = false } }
     }
 
-    slibTestLibraries[loader]?.let { add("testRuntimeOnly", it()) }
+    add("testRuntimeOnly", jankson)
+    mixinExtrasAnnotations[loader]?.let {
+        add("compileOnly", it())
+        add("annotationProcessor", it())
+    }
 }
