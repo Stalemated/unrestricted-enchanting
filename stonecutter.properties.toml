@@ -19,13 +19,13 @@ deps.log4j = "2.19.0"
 deps.slib = "4.1.0"
 deps.jankson = "1.2.3"
 
-publish.modrinth_id = ""
-publish.curseforge_id = ""
+publish.modrinth_id = "JnC2EWFR"
+publish.curseforge_id = "1680736"
 publish.type = "stable"
 publish.modrinth_environment = "client_and_server"
 publish.requires = ["s-lib"]
 publish.optional = ["yacl"]
-publish.nodes = ["1.20.1-fabric", "1.20.1-forge"]
+publish.nodes = ["1.20.1-fabric", "1.20.1-forge", "1.21.1-fabric", "1.21.1-neoforge"]
 
 
 ["1.20.1"]

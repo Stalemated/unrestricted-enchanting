@@ -1,5 +1,25 @@
 # Changelog
 
+## 2.0.0
+
+### Additions
+
+- Support for Minecraft 1.21 and 1.21.1 on Fabric and NeoForge
+- On 1.21 and 1.21.1, enchantments added by datapacks get their own entry in the config when a world starts
+
+### Changes
+
+- Requires S-Lib 4.1.0+
+- YACL is no longer required: without it, the rules are edited in `config/unrestricted_enchanting.json5`
+- The config screen only accepts valid enchantment ids
+- The config file is saved on startup when there are new enchantments to add
+
+### Fixes
+
+- An invalid enchantment id in the config crashing the game on startup. Invalid ids in `allowed` and `restricted` are now removed when the file loads (a backup is saved first), and rules under an invalid id are skipped with a warning in the log
+- A `null` rule or id in the config crashing the game on startup
+- An enchantment in its own `allowed` list being applied twice to the same item by the enchanting table or `/enchant`. That entry is now ignored with a warning in the log
+
 ## 1.1.0+1.20.1
 
 ### General Changes
@@ -22,4 +42,4 @@ Initial release!
 - Configure and edit compatibilities directly inside the in-game config
 - Server configs instantly sync to joining players
 - Only OPed players can modify the config on servers, singleplayer world configs can be edited as usual
-- The config file can also be edited directly with a text editor. It is located in `config/unrestricted_enchantments.json5`
+- The config file can also be edited directly with a text editor. It is located in `config/unrestricted_enchanting.json5`
