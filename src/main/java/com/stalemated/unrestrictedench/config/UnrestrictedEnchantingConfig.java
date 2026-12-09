@@ -17,6 +17,7 @@ public class UnrestrictedEnchantingConfig {
       - allowed: Forced COMPATIBLE with this enchantment (overrides vanilla restrictions).
       - restricted: Forced INCOMPATIBLE (takes absolute precedence over vanilla and allowed).
     Notes:
+      - IDs always go in quotes, like "allowed": ["minecraft:infinity"].
       - Invalid IDs in "allowed" and "restricted" are removed when this file loads (a backup is saved first).
       - Rules under an invalid ID are ignored, and so are IDs of enchantments that are not installed.
       - Rules are bidirectional: adding "minecraft:infinity" to "minecraft:mending"
